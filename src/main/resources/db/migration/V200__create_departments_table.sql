@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS departments (
+    id SMALLSERIAL PRIMARY KEY,
+    name VARCHAR(255) NOT NULL UNIQUE,
+    description TEXT
+);
+

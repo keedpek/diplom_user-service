@@ -6,6 +6,8 @@ import com.example.user_service.entity.Department;
 import com.example.user_service.entity.UserProfile;
 import com.example.user_service.exceptions.AlreadyExistsException;
 import com.example.user_service.exceptions.NotFoundException;
+import com.example.user_service.mapper.DepartmentMapper;
+import com.example.user_service.mapper.UserProfileMapper;
 import com.example.user_service.repository.DepartmentRepository;
 import com.example.user_service.repository.UserProfileRepository;
 import com.example.user_service.repository.specifications.UserProfileSpecifications;
@@ -23,15 +25,17 @@ public class DepartmentServiceImpl implements DepartmentService {
 
   private final DepartmentRepository departmentRepository;
   private final UserProfileRepository userProfileRepository;
+  private final UserProfileMapper userProfileMapper;
+  private final DepartmentMapper departmentMapper;
 
   @Override
   public Page<DepartmentDto> getAll(Pageable pageable) {
-    return departmentRepository.findAll(pageable).map(this::toDto);
+    return departmentRepository.findAll(pageable).map(departmentMapper::toDto);
   }
 
   @Override
   public DepartmentDto getById(Short id) {
-    return toDto(getByIdOrThrow(id));
+    return departmentMapper.toDto(getByIdOrThrow(id));
   }
 
   @Override
@@ -40,10 +44,8 @@ public class DepartmentServiceImpl implements DepartmentService {
     if (departmentRepository.existsByNameIgnoreCase(departmentDto.getName())) {
       throw new AlreadyExistsException("Отдел с таким названием уже существует");
     }
-    Department department = new Department();
-    department.setName(departmentDto.getName());
-    department.setDescription(departmentDto.getDescription());
-    return toDto(departmentRepository.save(department));
+    Department department = departmentMapper.toEntity(departmentDto);
+    return departmentMapper.toDto(departmentRepository.save(department));
   }
 
   @Override
@@ -63,7 +65,7 @@ public class DepartmentServiceImpl implements DepartmentService {
       department.setDescription(departmentDto.getDescription());
     }
 
-    return toDto(department);
+    return departmentMapper.toDto(department);
   }
 
   @Override
@@ -80,23 +82,13 @@ public class DepartmentServiceImpl implements DepartmentService {
     Specification<UserProfile> spec = Specification.where(UserProfileSpecifications.hasDepartmentId(departmentId))
             .and(UserProfileSpecifications.search(search));
 
-    return userProfileRepository.findAll(spec, pageable).map(profile -> new UserDto(
-            profile.getFirstName(),
-            profile.getLastName(),
-            profile.getPhone(),
-            profile.getPosition(),
-            profile.getDepartment().getId()
-    ));
+    return userProfileRepository.findAll(spec, pageable).map(userProfileMapper::toDto);
   }
 
   private Department getByIdOrThrow(Short id) {
     return departmentRepository
             .findById(id)
             .orElseThrow(() -> new NotFoundException("Отдел не найден"));
-  }
-
-  private DepartmentDto toDto(Department department) {
-    return new DepartmentDto(department.getName(), department.getDescription());
   }
 }
 

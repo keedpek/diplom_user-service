@@ -1,11 +1,12 @@
-package com.example.user_service.DTO;
+package com.example.user_service.DTO.user;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @AllArgsConstructor
-public class UserDto {
+public class UserResponseDto {
   private String firstName;
   private String lastName;
   private String phone;

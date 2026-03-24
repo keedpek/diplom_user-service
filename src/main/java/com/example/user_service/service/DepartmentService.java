@@ -1,7 +1,7 @@
 package com.example.user_service.service;
 
 import com.example.user_service.DTO.DepartmentDto;
-import com.example.user_service.DTO.UserDto;
+import com.example.user_service.DTO.user.UserResponseDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -16,6 +16,6 @@ public interface DepartmentService {
 
   void delete(Short id);
 
-  Page<UserDto> getUsers(Short departmentId, Pageable pageable, String search);
+  Page<UserResponseDto> getUsers(Short departmentId, Pageable pageable, String search);
 }
 

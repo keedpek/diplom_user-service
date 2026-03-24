@@ -1,7 +1,8 @@
 package com.example.user_service.controller;
 
-import com.example.user_service.DTO.UserDto;
-import com.example.user_service.DTO.UserWithIdDto;
+import com.example.user_service.DTO.user.UserCreateDto;
+import com.example.user_service.DTO.user.UserResponseDto;
+import com.example.user_service.DTO.user.UserUpdateDto;
 import com.example.user_service.service.UserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -20,25 +21,25 @@ public class UserController {
   private final UserService userService;
 
   @GetMapping("me")
-  public UserDto getMe(@RequestParam(required = true) UUID userId) {
+  public UserResponseDto getMe(@RequestParam(required = true) UUID userId) {
     return userService.getMe(userId);
   }
 
   @PutMapping("me")
-  public UserDto updateMe(
-          @Valid @RequestBody UserDto userDto,
+  public UserResponseDto updateMe(
+          @Valid @RequestBody UserUpdateDto userDto,
           @RequestParam UUID userId
   ) {
     return userService.updateMe(userId, userDto);
   }
 
   @GetMapping("{id}")
-  public UserDto getById(@PathVariable("id") UUID userId) {
+  public UserResponseDto getById(@PathVariable("id") UUID userId) {
     return userService.getById(userId);
   }
 
   @GetMapping("")
-  public Page<UserDto> getAll(
+  public Page<UserResponseDto> getAll(
           @RequestParam(defaultValue = "0") int page,
           @RequestParam(defaultValue = "20") int limit,
           @RequestParam(required = false) Short departmentId,
@@ -49,14 +50,14 @@ public class UserController {
   }
 
   @PostMapping("")
-  public UserDto create(@Valid @RequestBody UserWithIdDto userDto) {
+  public UserResponseDto create(@Valid @RequestBody UserCreateDto userDto) {
     return userService.create(userDto);
   }
 
   @PutMapping("{id}")
-  public UserDto update(
+  public UserResponseDto update(
           @PathVariable("id") UUID userId,
-          @Valid @RequestBody UserDto userDto
+          @Valid @RequestBody UserUpdateDto userDto
   ) {
     return userService.update(userId, userDto);
   }

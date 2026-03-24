@@ -1,7 +1,7 @@
 package com.example.user_service.controller;
 
 import com.example.user_service.DTO.DepartmentDto;
-import com.example.user_service.DTO.UserDto;
+import com.example.user_service.DTO.user.UserResponseDto;
 import com.example.user_service.service.DepartmentService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -50,7 +50,7 @@ public class DepartmentController {
   }
 
   @GetMapping("/{id}/users")
-  public Page<UserDto> getUsers(
+  public Page<UserResponseDto> getUsers(
           @PathVariable("id") Short id,
           @RequestParam(defaultValue = "0") int page,
           @RequestParam(defaultValue = "20") int limit,

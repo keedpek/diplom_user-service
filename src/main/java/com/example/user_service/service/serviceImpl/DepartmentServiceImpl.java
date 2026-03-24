@@ -1,7 +1,7 @@
 package com.example.user_service.service.serviceImpl;
 
 import com.example.user_service.DTO.DepartmentDto;
-import com.example.user_service.DTO.UserDto;
+import com.example.user_service.DTO.user.UserResponseDto;
 import com.example.user_service.entity.Department;
 import com.example.user_service.entity.UserProfile;
 import com.example.user_service.exceptions.AlreadyExistsException;
@@ -76,7 +76,7 @@ public class DepartmentServiceImpl implements DepartmentService {
 
   @Override
   @Transactional
-  public Page<UserDto> getUsers(Short departmentId, Pageable pageable, String search) {
+  public Page<UserResponseDto> getUsers(Short departmentId, Pageable pageable, String search) {
     getByIdOrThrow(departmentId);
 
     Specification<UserProfile> spec = Specification.where(UserProfileSpecifications.hasDepartmentId(departmentId))

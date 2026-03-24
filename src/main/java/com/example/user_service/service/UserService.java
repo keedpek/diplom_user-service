@@ -1,24 +1,25 @@
 package com.example.user_service.service;
 
-import com.example.user_service.DTO.UserDto;
-import com.example.user_service.DTO.UserWithIdDto;
+import com.example.user_service.DTO.user.UserCreateDto;
+import com.example.user_service.DTO.user.UserResponseDto;
+import com.example.user_service.DTO.user.UserUpdateDto;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.util.UUID;
 
 public interface UserService {
-  UserDto getMe(UUID userId);
+  UserResponseDto getMe(UUID userId);
 
-  UserDto updateMe(UUID userId, UserDto userDto);
+  UserResponseDto updateMe(UUID userId, UserUpdateDto userDto);
 
-  UserDto getById(UUID userId);
+  UserResponseDto getById(UUID userId);
 
-  Page<UserDto> getAll(Pageable pageable, Short departmentId, String search);
+  Page<UserResponseDto> getAll(Pageable pageable, Short departmentId, String search);
 
-  UserDto create(UserWithIdDto userDto);
+  UserResponseDto create(UserCreateDto userDto);
 
-  UserDto update(UUID userId, UserDto userDto);
+  UserResponseDto update(UUID userId, UserUpdateDto userDto);
 
   void delete(UUID userId);
 }

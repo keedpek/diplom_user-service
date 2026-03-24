@@ -1,11 +1,12 @@
 package com.example.user_service.service.serviceImpl;
 
-import com.example.user_service.DTO.UserDto;
-import com.example.user_service.DTO.UserWithIdDto;
+import com.example.user_service.DTO.user.UserCreateDto;
+import com.example.user_service.DTO.user.UserResponseDto;
+import com.example.user_service.DTO.user.UserUpdateDto;
 import com.example.user_service.entity.Department;
 import com.example.user_service.entity.UserProfile;
-import com.example.user_service.exceptions.NotFoundException;
 import com.example.user_service.exceptions.AlreadyExistsException;
+import com.example.user_service.exceptions.NotFoundException;
 import com.example.user_service.mapper.UserProfileMapper;
 import com.example.user_service.repository.DepartmentRepository;
 import com.example.user_service.repository.UserProfileRepository;
@@ -32,25 +33,25 @@ public class UserServiceImpl implements UserService {
   private final UserProfileMapper mapper;
 
   @Override
-  public UserDto getMe(UUID userId) {
+  public UserResponseDto getMe(UUID userId) {
     return mapper.toDto(getByUserIdOrThrow(userId));
   }
 
   @Override
   @Transactional
-  public UserDto updateMe(UUID userId, UserDto userDto) {
+  public UserResponseDto updateMe(UUID userId, UserUpdateDto userDto) {
     UserProfile profile = getByUserIdOrThrow(userId);
     applyUpdate(profile, userDto);
-    return mapper.toDto(userProfileRepository.save(profile));
+    return mapper.toDto(profile);
   }
 
   @Override
-  public UserDto getById(UUID userId) {
+  public UserResponseDto getById(UUID userId) {
     return mapper.toDto(getByUserIdOrThrow(userId));
   }
 
   @Override
-  public Page<UserDto> getAll(Pageable pageable, Short departmentId, String search) {
+  public Page<UserResponseDto> getAll(Pageable pageable, Short departmentId, String search) {
     Specification<UserProfile> specification = Specification.where(UserProfileSpecifications.hasDepartmentId(departmentId))
             .and(UserProfileSpecifications.search(search));
 
@@ -59,7 +60,7 @@ public class UserServiceImpl implements UserService {
 
   @Override
   @Transactional
-  public UserDto create(UserWithIdDto userDto) {
+  public UserResponseDto create(UserCreateDto userDto) {
     if (userProfileRepository.existsByUserId(userDto.getUserId())) {
       throw new AlreadyExistsException("Профиль для этого пользователя уже существует");
     }
@@ -80,7 +81,7 @@ public class UserServiceImpl implements UserService {
 
   @Override
   @Transactional
-  public UserDto update(UUID userId, UserDto userDto) {
+  public UserResponseDto update(UUID userId, UserUpdateDto userDto) {
     UserProfile profile = getByUserIdOrThrow(userId);
     applyUpdate(profile, userDto);
     return mapper.toDto(profile);
@@ -99,7 +100,7 @@ public class UserServiceImpl implements UserService {
             .orElseThrow(() -> new NotFoundException("Пользователь не найден"));
   }
 
-  private void applyUpdate(UserProfile profile, UserDto userDto) {
+  private void applyUpdate(UserProfile profile, UserUpdateDto userDto) {
     if (userDto.getFirstName() != null) {
       profile.setFirstName(userDto.getFirstName());
     }

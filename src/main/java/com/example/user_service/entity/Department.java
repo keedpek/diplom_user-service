@@ -5,9 +5,9 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "departments")
 @Getter
 @Setter
+@Table(name = "departments")
 public class Department {
 
   @Id
@@ -17,6 +17,5 @@ public class Department {
   @Column(unique = true, nullable = false)
   private String name;
 
-  @Column
   private String description;
 }

@@ -8,30 +8,35 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.util.stream.Collectors;
-
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
-  @ExceptionHandler(MethodArgumentNotValidException.class)
   @ResponseStatus(HttpStatus.BAD_REQUEST)
+  @ExceptionHandler(MethodArgumentNotValidException.class)
   public ErrorResponseDto handleMethodArgumentNotValid(
           MethodArgumentNotValidException ex,
           HttpServletRequest request
   ) {
-    String message = ex.getBindingResult().getFieldErrors().stream()
-            .map(err -> err.getField() + ": " + err.getDefaultMessage())
-            .collect(Collectors.joining("; "));
+    StringBuilder messageBuilder = new StringBuilder();
+
+    ex.getBindingResult().getFieldErrors().forEach(error -> {
+      if (!messageBuilder.isEmpty()) messageBuilder.append("; ");
+
+      messageBuilder.append(error.getDefaultMessage())
+              .append(": ")
+              .append(error.getDefaultMessage());
+    });
+
     return new ErrorResponseDto(
             HttpStatus.BAD_REQUEST.value(),
             HttpStatus.BAD_REQUEST.getReasonPhrase(),
-            message,
+            messageBuilder.toString(),
             request.getRequestURI()
     );
   }
 
-  @ExceptionHandler(NotFoundException.class)
   @ResponseStatus(HttpStatus.NOT_FOUND)
+  @ExceptionHandler(NotFoundException.class)
   public ErrorResponseDto handleNotFoundException(
           NotFoundException ex,
           HttpServletRequest request
@@ -44,8 +49,8 @@ public class GlobalExceptionHandler {
     );
   }
 
-  @ExceptionHandler(AlreadyExistsException.class)
   @ResponseStatus(HttpStatus.CONFLICT)
+  @ExceptionHandler(AlreadyExistsException.class)
   public ErrorResponseDto handleAlreadyExistsException(
           AlreadyExistsException ex,
           HttpServletRequest request
@@ -58,8 +63,8 @@ public class GlobalExceptionHandler {
     );
   }
 
-  @ExceptionHandler(IllegalArgumentException.class)
   @ResponseStatus(HttpStatus.BAD_REQUEST)
+  @ExceptionHandler(IllegalArgumentException.class)
   public ErrorResponseDto handleIllegalArgumentException(
           IllegalArgumentException ex,
           HttpServletRequest request

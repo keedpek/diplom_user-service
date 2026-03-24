@@ -14,6 +14,8 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/departments")
 public class DepartmentController {
+  private final String ID_PATH = "/{id}";
+  private final String USERS_PATH = "/{id}/users";
 
   private final DepartmentService departmentService;
 
@@ -26,7 +28,7 @@ public class DepartmentController {
     return departmentService.getAll(pageable);
   }
 
-  @GetMapping("/{id}")
+  @GetMapping(ID_PATH)
   public DepartmentDto getById(@PathVariable("id") Short id) {
     return departmentService.getById(id);
   }
@@ -36,7 +38,7 @@ public class DepartmentController {
     return departmentService.create(departmentDto);
   }
 
-  @PutMapping("/{id}")
+  @PatchMapping(ID_PATH)
   public DepartmentDto update(
           @PathVariable("id") Short id,
           @Valid @RequestBody DepartmentDto departmentDto
@@ -44,12 +46,12 @@ public class DepartmentController {
     return departmentService.update(id, departmentDto);
   }
 
-  @DeleteMapping("/{id}")
+  @DeleteMapping(ID_PATH)
   public void delete(@PathVariable("id") Short id) {
     departmentService.delete(id);
   }
 
-  @GetMapping("/{id}/users")
+  @GetMapping(USERS_PATH)
   public Page<UserResponseDto> getUsers(
           @PathVariable("id") Short id,
           @RequestParam(defaultValue = "0") int page,

@@ -10,10 +10,10 @@ import org.springframework.stereotype.Component;
 @Component
 @Mapper(componentModel = "spring")
 public interface UserProfileMapper {
-
   @Mapping(
           target = "departmentId",
-          expression = "java(entity.getDepartment() != null ? entity.getDepartment().getId() : null)")
+          expression = "java(entity.getDepartment() != null ? entity.getDepartment().getId() : null)"
+  )
   UserResponseDto toDto(UserProfile entity);
 
   @Mapping(target = "id", ignore = true)

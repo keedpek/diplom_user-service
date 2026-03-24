@@ -17,15 +17,17 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @RequestMapping("api/v1/users")
 public class UserController {
+  private final String ID_PATH = "/{id}";
+  private final String ME_PATH = "/me";
 
   private final UserService userService;
 
-  @GetMapping("me")
+  @GetMapping(ME_PATH)
   public UserResponseDto getMe(@RequestParam(required = true) UUID userId) {
     return userService.getMe(userId);
   }
 
-  @PutMapping("me")
+  @PatchMapping(ME_PATH)
   public UserResponseDto updateMe(
           @Valid @RequestBody UserUpdateDto userDto,
           @RequestParam UUID userId
@@ -33,12 +35,12 @@ public class UserController {
     return userService.updateMe(userId, userDto);
   }
 
-  @GetMapping("{id}")
+  @GetMapping(ID_PATH)
   public UserResponseDto getById(@PathVariable("id") UUID userId) {
     return userService.getById(userId);
   }
 
-  @GetMapping("")
+  @GetMapping
   public Page<UserResponseDto> getAll(
           @RequestParam(defaultValue = "0") int page,
           @RequestParam(defaultValue = "20") int limit,
@@ -49,12 +51,12 @@ public class UserController {
     return userService.getAll(pageable, departmentId, search);
   }
 
-  @PostMapping("")
+  @PostMapping
   public UserResponseDto create(@Valid @RequestBody UserCreateDto userDto) {
     return userService.create(userDto);
   }
 
-  @PutMapping("{id}")
+  @PatchMapping(ID_PATH)
   public UserResponseDto update(
           @PathVariable("id") UUID userId,
           @Valid @RequestBody UserUpdateDto userDto
@@ -62,7 +64,7 @@ public class UserController {
     return userService.update(userId, userDto);
   }
 
-  @DeleteMapping("{id}")
+  @DeleteMapping(ID_PATH)
   public void delete(@PathVariable("id") UUID userId) {
     userService.delete(userId);
   }

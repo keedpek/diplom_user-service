@@ -12,10 +12,9 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/api/v1/departments")
+@RequestMapping("api/v1/departments")
 public class DepartmentController {
-  private final String ID_PATH = "/{id}";
-  private final String USERS_PATH = "/{id}/users";
+  private final String ID_PATH = "{id}";
 
   private final DepartmentService departmentService;
 
@@ -51,7 +50,7 @@ public class DepartmentController {
     departmentService.delete(id);
   }
 
-  @GetMapping(USERS_PATH)
+  @GetMapping("{id}/users")
   public Page<UserResponseDto> getUsers(
           @PathVariable("id") Short id,
           @RequestParam(defaultValue = "0") int page,

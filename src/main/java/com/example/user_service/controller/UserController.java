@@ -17,8 +17,8 @@ import java.util.UUID;
 @RequiredArgsConstructor
 @RequestMapping("api/v1/users")
 public class UserController {
-  private final String ID_PATH = "/{id}";
-  private final String ME_PATH = "/me";
+  private final String ID_PATH = "{id}";
+  private final String ME_PATH = "me";
 
   private final UserService userService;
 

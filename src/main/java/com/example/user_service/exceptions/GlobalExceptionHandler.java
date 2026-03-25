@@ -22,17 +22,17 @@ public class GlobalExceptionHandler {
     ex.getBindingResult().getFieldErrors().forEach(error -> {
       if (!messageBuilder.isEmpty()) messageBuilder.append("; ");
 
-      messageBuilder.append(error.getDefaultMessage())
+      messageBuilder.append(error.getField())
               .append(": ")
               .append(error.getDefaultMessage());
     });
 
-    return new ErrorResponseDto(
-            HttpStatus.BAD_REQUEST.value(),
-            HttpStatus.BAD_REQUEST.getReasonPhrase(),
-            messageBuilder.toString(),
-            request.getRequestURI()
-    );
+    return ErrorResponseDto.builder()
+            .status(HttpStatus.BAD_REQUEST.value())
+            .error(HttpStatus.BAD_REQUEST.getReasonPhrase())
+            .message(messageBuilder.toString())
+            .path(request.getRequestURI())
+            .build();
   }
 
   @ResponseStatus(HttpStatus.NOT_FOUND)
@@ -41,12 +41,12 @@ public class GlobalExceptionHandler {
           NotFoundException ex,
           HttpServletRequest request
   ) {
-    return new ErrorResponseDto(
-            HttpStatus.NOT_FOUND.value(),
-            HttpStatus.NOT_FOUND.getReasonPhrase(),
-            ex.getMessage(),
-            request.getRequestURI()
-    );
+    return ErrorResponseDto.builder()
+            .status(HttpStatus.NOT_FOUND.value())
+            .error(HttpStatus.NOT_FOUND.getReasonPhrase())
+            .message(ex.getMessage())
+            .path(request.getRequestURI())
+            .build();
   }
 
   @ResponseStatus(HttpStatus.CONFLICT)
@@ -55,12 +55,12 @@ public class GlobalExceptionHandler {
           AlreadyExistsException ex,
           HttpServletRequest request
   ) {
-    return new ErrorResponseDto(
-            HttpStatus.CONFLICT.value(),
-            HttpStatus.CONFLICT.getReasonPhrase(),
-            ex.getMessage(),
-            request.getRequestURI()
-    );
+    return ErrorResponseDto.builder()
+            .status(HttpStatus.CONFLICT.value())
+            .error(HttpStatus.CONFLICT.getReasonPhrase())
+            .message(ex.getMessage())
+            .path(request.getRequestURI())
+            .build();
   }
 
   @ResponseStatus(HttpStatus.BAD_REQUEST)
@@ -69,12 +69,12 @@ public class GlobalExceptionHandler {
           IllegalArgumentException ex,
           HttpServletRequest request
   ) {
-    return new ErrorResponseDto(
-            HttpStatus.BAD_REQUEST.value(),
-            HttpStatus.BAD_REQUEST.getReasonPhrase(),
-            ex.getMessage(),
-            request.getRequestURI()
-    );
+    return ErrorResponseDto.builder()
+            .status(HttpStatus.BAD_REQUEST.value())
+            .error(HttpStatus.BAD_REQUEST.getReasonPhrase())
+            .message(ex.getMessage())
+            .path(request.getRequestURI())
+            .build();
   }
 }
 

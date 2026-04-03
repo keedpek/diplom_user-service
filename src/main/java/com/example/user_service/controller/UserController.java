@@ -15,25 +15,11 @@ import java.util.UUID;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("api/v1/users")
+@RequestMapping("/api/v1/users")
 public class UserController {
-  private final String ID_PATH = "{id}";
-  private final String ME_PATH = "me";
+  private final String ID_PATH = "/{id}";
 
   private final UserService userService;
-
-  @GetMapping(ME_PATH)
-  public UserResponseDto getMe(@RequestParam(required = true) UUID userId) {
-    return userService.getMe(userId);
-  }
-
-  @PatchMapping(ME_PATH)
-  public UserResponseDto updateMe(
-          @Valid @RequestBody UserUpdateDto userDto,
-          @RequestParam UUID userId
-  ) {
-    return userService.updateMe(userId, userDto);
-  }
 
   @GetMapping(ID_PATH)
   public UserResponseDto getById(@PathVariable("id") UUID userId) {

@@ -33,27 +33,19 @@ public class UserServiceImpl implements UserService {
   private final UserProfileMapper mapper;
 
   @Override
-  public UserResponseDto getMe(UUID userId) {
-    return mapper.toDto(getByUserIdOrThrow(userId));
-  }
-
-  @Override
-  @Transactional
-  public UserResponseDto updateMe(UUID userId, UserUpdateDto userDto) {
-    UserProfile profile = getByUserIdOrThrow(userId);
-    applyUpdate(profile, userDto);
-    return mapper.toDto(profile);
-  }
-
-  @Override
   public UserResponseDto getById(UUID userId) {
     return mapper.toDto(getByUserIdOrThrow(userId));
   }
 
   @Override
   public Page<UserResponseDto> getAll(Pageable pageable, Short departmentId, String search) {
-    Specification<UserProfile> specification = Specification.where(UserProfileSpecifications.hasDepartmentId(departmentId))
-            .and(UserProfileSpecifications.search(search));
+    Specification<UserProfile> specification = Specification.unrestricted();
+    if (departmentId != null) {
+      specification = specification.and(UserProfileSpecifications.hasDepartmentId(departmentId));
+    }
+    if (search != null && !search.isEmpty()) {
+      specification = specification.and(UserProfileSpecifications.search(search));
+    }
 
     return userProfileRepository.findAll(specification, pageable).map(mapper::toDto);
   }

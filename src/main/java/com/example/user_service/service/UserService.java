@@ -9,10 +9,6 @@ import org.springframework.data.domain.Pageable;
 import java.util.UUID;
 
 public interface UserService {
-  UserResponseDto getMe(UUID userId);
-
-  UserResponseDto updateMe(UUID userId, UserUpdateDto userDto);
-
   UserResponseDto getById(UUID userId);
 
   Page<UserResponseDto> getAll(Pageable pageable, Short departmentId, String search);

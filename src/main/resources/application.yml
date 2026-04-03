@@ -22,3 +22,12 @@ spring:
     locations: classpath:db/migration
     table: flyway_schema_history_user
     baseline-on-migrate: true
+
+logging:
+  level:
+    root: info
+    com.example: debug
+    org.springframework: warn
+
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
